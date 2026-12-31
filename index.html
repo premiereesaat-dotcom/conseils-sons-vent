@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faire chanter le vent · guide du professeur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE teaching guide: plain, reassuring, one section per form, quick to scan before class
+   IDEA a scientific plate per instrument: text on the left, the mechanism drawn and moving on the right
+   PICTURE per section: labelled illustration + live animation + a worked calculation
+   COLOUR white ground, ink, prussian blue for wind, carmine for strings; night #0f1217
+   TYPE Literata 600 for titles, Inter for text
+   LAYOUT sticky table of contents; each section two columns (text | visuals), stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebf1);--muted:light-dark(#5b6170,#9aa1b2);--line:light-dark(#dfe3ea,#2a303b);--panel:light-dark(#f3f6f9,#161b23);--wind:light-dark(#0b4f8a,#72b4ff);--string:light-dark(#c1121f,#ff6b76);--wood:light-dark(#d9a86c,#b8874e);--woodT:light-dark(#ecc48f,#d3a46c);--woodD:light-dark(#a8743d,#875a2c);--metal:light-dark(#b4bec8,#8a96a2);--metalD:light-dark(#7d8894,#5d6773);--sky:light-dark(#eaf2fa,#18222e);--ground:light-dark(#d8dfe6,#28323d);--hi:light-dark(#ffffff,#dfe6ee)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);text-wrap:balance;margin-bottom:12px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:0 0 10px}
+a{color:var(--wind)}
+ul,ol{margin:4px 0 10px;padding-left:22px}li{margin:3px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 14px}
+.sub{color:var(--muted);font-size:14.5px}
+.lead{font-size:17px;max-width:70ch}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.toc a.on{border-color:var(--string);background:color-mix(in srgb,var(--string) 10%,var(--bg))}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:start}
+.vis{display:grid;gap:14px}
+.num{font-family:Literata,Georgia,serif;color:var(--string);margin-right:8px}
+.say{border-left:4px solid var(--string);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;margin:6px 0 14px}
+.say b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.lab{font-weight:600}
+.box{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.box.sch{background:var(--panel)}
+.ill svg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.anim{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;min-height:260px}
+.anim canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{font-size:13.5px;color:var(--muted);margin-top:-6px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg)}
+.calc h3{margin-top:0}
+.calc .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:4px 14px}
+label{display:block;font-weight:500;font-size:14px;margin:8px 0 2px}
+select,input[type=number]{width:100%;font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 28%,transparent);border-radius:7px;padding:8px 10px;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--string);height:34px}
+.steps{margin:12px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;padding:6px 0 6px 34px;position:relative;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:24px;height:24px;border-radius:50%;background:var(--wind);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center}
+.res{font-family:Literata,Georgia,serif;font-size:clamp(26px,3.6vw,36px);color:var(--string);line-height:1.1;margin-top:8px;white-space:nowrap}
+.res small{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);margin-left:6px;white-space:normal}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--string);border-color:var(--string);color:#fff}
+button.sm{min-height:36px;font-size:13.5px;padding:0 10px}
+button.on{border-color:var(--string);background:color-mix(in srgb,var(--string) 10%,var(--bg))}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--wind);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.formula{font-family:Literata,Georgia,serif;font-size:21px;color:var(--wind);margin:4px 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px;background:var(--bg)}
+details summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+details p{padding-bottom:12px}
+.top{font-size:13.5px;margin-top:18px;display:inline-block}
+footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}.vis{position:static}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Faire chanter le vent</h1>
+  <p class="sub">Guide du professeur · harpes et tubes éoliens</p>
+  <p class="lead" style="margin-top:12px">Ce guide accompagne la page élève « Faire chanter le vent ». Pour chacune des 8 formes : une phrase à dire, ce qu’il faut, la fabrication en quelques étapes, quoi faire si ça ne chante pas, un schéma de principe à refaire au tableau, une animation et un exemple de calcul.</p>
+</header>
+
+<nav class="toc" aria-label="Sommaire"><div class="wrap" id="toc">
+  <a href="#principe">Principe</a><a href="#harpe-caisse">1 · Harpe-caisse</a><a href="#tubes-eoliens">2 · Tubes éoliens</a><a href="#harpe-tube">3 · Harpe-tube</a><a href="#fil-long">4 · Fil long</a><a href="#deflecteurs">5 · Déflecteurs</a><a href="#girouette">6 · Girouette</a><a href="#rubans">7 · Rubans</a><a href="#objet-detourne">8 · Objet détourné</a><a href="#calculs">Calculs</a><a href="#questions">Questions</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="principe">
+  <div class="sec">
+    <div>
+      <h2>Le principe commun, à dire en premier</h2>
+      <div class="say"><b>Conseils</b>« Quand le vent passe sur un obstacle fin, il ne glisse pas tranquillement. Il se casse en petits tourbillons, un en haut, un en bas, un en haut… Ces tourbillons secouent l’obstacle, comme des petites tapes régulières. Si l’obstacle est une corde, elle vibre. Si c’est le bord d’un tube, l’air du tube vibre. Une vibration régulière, c’est un son. »</div>
+      <p>Deux familles découlent de ce seul principe :</p>
+      <ul><li><b>Avec cordes</b> (harpes) : la corde vibre, une caisse ou un tube rend le son plus fort.</li><li><b>Sans cordes</b> (tubes) : le vent rase l’ouverture d’un tube, comme quand on souffle sur une bouteille.</li></ul>
+      <p>Trois idées suffisent pour tout le projet :</p>
+      <ol><li>Une corde fine chante avec peu de vent. Une corde épaisse demande plus de vent.</li><li>Il faut une boîte, un tube ou un bidon pour entendre le son. Une corde seule est presque muette.</li><li>Le vent doit être régulier. Derrière un mur, le vent tourbillonne et rien ne chante. Dans un passage étroit, il est canalisé et tout chante.</li></ol>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un rond pour la corde vue en coupe, des flèches pour le vent, puis des petites spirales alternées derrière le rond.</div>
+    </div>
+    <div class="vis">
+      <div class="anim" data-anim="vortex" style="min-height:340px"><canvas aria-label="Animation : tourbillons alternés derrière une corde"></canvas></div>
+      <p class="cap">Le vent arrive par la gauche. Derrière la corde (en rouge), l’air se décolle en tourbillons, une fois en haut, une fois en bas. Animation très ralentie.</p>
+      <div class="calc"><label for="pv">Vent : <span id="pv-l">3</span> m/s</label><input id="pv" type="range" min="1" max="10" step="0.5" value="3"><p class="sub" style="margin:4px 0 0">Plus le vent souffle, plus les tourbillons se détachent vite : la note monte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="harpe-caisse">
+  <div class="sec">
+    <div>
+      <h2><span class="num">1</span>La harpe-caisse</h2>
+      <div class="say"><b>Conseils</b>« C’est une guitare couchée sans manche. Des cordes sont tendues au-dessus d’une boîte longue. Le vent fait vibrer les cordes, la boîte renforce le son. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> une boîte longue et plate (contreplaqué, planches de palette, vieux tiroir), deux baguettes de bois dur pour les chevalets, 6 à 9 cordes, des vis pour accrocher les cordes d’un côté, des mécaniques de guitare ou des boulons percés de l’autre.</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Fermer la boîte. Percer un trou rond dans le dessus (la rosace).</li><li>Coller un chevalet près de chaque bout. Les cordes passeront dessus.</li><li>Visser les accroches à un bout, les mécaniques ou les boulons à l’autre, dans des blocs de bois dur.</li><li>Tendre les cordes et les accorder toutes sur la même note, avec phyphox comme accordeur.</li></ol>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Cordes trop tendues ou trop épaisses : détendre un peu, essayer du fil plus fin.</li><li>Le vent ne passe pas sur les cordes : tourner la caisse face au vent, ou poser une planchette au-dessus des cordes pour canaliser l’air.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un long rectangle (la boîte), deux petits traits debout (les chevalets), des lignes horizontales par-dessus (les cordes), un rond (la rosace), des flèches pour le vent.</div>
+    </div>
+    <div class="vis">
+      <div class="ill" data-ill="caisse"></div>
+      <div class="calc" id="c1">
+        <h3>Exemple de calcul : quelle note va-t-on entendre ?</h3>
+        <div class="ctl">
+          <div><label for="c1v">Vent : <span id="c1v-l"></span> m/s</label><input id="c1v" type="range" min="1" max="10" step="0.5" value="3"></div>
+          <div><label for="c1d">Corde</label><select id="c1d"><option value="0.3">Fil de pêche 0,3 mm</option><option value="0.5" selected>Nylon 0,5 mm</option><option value="0.8">Nylon 0,8 mm</option><option value="1">Corde à piano 1 mm</option></select></div>
+          <div><label for="c1f">Accord de la corde</label><select id="c1f"><option value="110" selected>La1 · 110 Hz</option><option value="130.8">Do2 · 131 Hz</option><option value="164.8">Mi2 · 165 Hz</option><option value="196">Sol2 · 196 Hz</option></select></div>
+        </div>
+        <ol class="steps" id="c1s"></ol>
+        <div class="res" id="c1r"></div>
+        <div class="row" style="margin-top:10px"><button class="pri" id="play">Écouter</button><button id="stop">Arrêter</button></div>
+      </div>
+      <div class="anim" data-anim="string" style="min-height:200px"><canvas aria-label="Animation : la corde vibre en plusieurs fuseaux"></canvas></div>
+      <p class="cap">La corde ne vibre pas d’un seul tenant : elle se découpe en fuseaux. Le nombre de fuseaux, c’est le numéro de l’harmonique.</p>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="tubes-eoliens">
+  <div class="sec">
+    <div>
+      <h2><span class="num">2</span>Les tubes éoliens (sans corde)</h2>
+      <div class="say"><b>Conseils</b>« C’est comme souffler sur une bouteille. Le vent rase une ouverture et bute sur un bord bien net. L’air à l’intérieur du tube se met à vibrer. Un tube long donne une note grave, un tube court une note aiguë. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> des tubes PVC de récupération (Ø 40 à 100 mm), des bouchons (PVC ou bois), une scie, une lime ou un cutter pour tailler un bord net, un support lesté (par exemple un regard béton rempli, avec une cornière).</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Couper les tubes aux longueurs du calculateur ci-contre.</li><li>Boucher une extrémité.</li><li>Près de l’autre extrémité, découper une petite fenêtre rectangulaire. Le vent traverse la fenêtre : il entre par un bord et vient frapper le bord opposé. C’est ce bord opposé qu’il faut rendre fin et tranchant, comme une lame de couteau, à la lime ou au cutter. L’autre bord reste tel quel. C’est exactement le petit bord tranchant qu’on voit sous l’embouchure d’une flûte à bec.</li><li>Fixer le tube, la fenêtre de côté par rapport au vent, pour que l’air la rase.</li></ol>
+      <p>Un test simple : souffler sur la fenêtre comme sur le goulot d’une bouteille. Si le tube siffle, le bord est bon.</p>
+      <h3>Taille et emplacement de la fenêtre</h3>
+      <p>Les facteurs d’orgue utilisent deux proportions simples : <b>A</b>, la longueur de la fenêtre le long du tube, vaut environ un quart du tour du tube ; <b>B</b>, l’écart entre les deux bords dans le sens du vent, vaut environ un quart de A. On la découpe à 1 ou 2 cm d’un bouchon.</p>
+      <h3>Trois conseils</h3>
+      <ul><li>Avec le vent, qui souffle doucement, commencer avec un B un peu plus petit, puis agrandir à la lime jusqu’à ce que le tube chante. Trop grand, on referme avec de l’adhésif.</li><li>La note dépend de L, la distance entre la fenêtre et le bouchon du fond. Le tube sonne un peu plus grave que le calcul : on raccourcit L en poussant le bouchon.</li><li>Un bouchon coulissant (un rond de bois entouré d’adhésif, qui glisse serré dans le tube) sert d’accordeur. C’est ainsi que les facteurs d’orgue accordent leurs tuyaux bouchés.</li></ul>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Le vent entre de face dans l’ouverture : tourner le tube pour que l’air passe à ras, de côté.</li><li>Le bord n’est pas assez net : reprendre le biseau à la lime.</li><li>La fenêtre est trop grande : la réduire avec un morceau d’adhésif.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un rectangle allongé (le tube), un trait épais à un bout (le bouchon), une petite encoche en triangle près de l’autre bout (la bouche), une flèche qui passe juste au-dessus de l’encoche.</div>
+    </div>
+    <div class="vis">
+      <div class="anim" data-anim="jet" style="min-height:280px"><canvas aria-label="Animation : le jet d’air bascule dedans puis dehors sur le bord tranchant"></canvas></div>
+      <p class="cap">Vue en coupe. Le jet d’air (bleu) bascule tour à tour dans le tube puis dehors, sur le bord tranchant (rouge). L’air du tube se met à pulser.</p>
+      <div class="calc" id="c2">
+        <h3>Exemple de calcul : longueur du tube et taille de la fenêtre</h3>
+        <div class="ctl">
+          <div><label for="c2n">Note voulue</label><select id="c2n"><option value="130.8">Do2 · 131 Hz</option><option value="146.8">Ré2 · 147 Hz</option><option value="164.8">Mi2 · 165 Hz</option><option value="196" selected>Sol2 · 196 Hz</option><option value="220">La2 · 220 Hz</option><option value="261.6">Do3 · 262 Hz</option></select></div>
+          <div><label for="c2d">Diamètre du tube</label><select id="c2d"><option value="30">Ø 30 mm</option><option value="40" selected>Ø 40 mm</option><option value="100">Ø 100 mm</option></select></div>
+          <div><label for="c2t">Température : <span id="c2t-l"></span> °C</label><input id="c2t" type="range" min="0" max="30" step="1" value="12"></div>
+        </div>
+        <ol class="steps" id="c2s"></ol>
+      </div>
+      <div class="ill"><svg viewBox="0 0 760 448" role="img" aria-label="Où et comment découper la fenêtre d’un tube éolien" font-size="13" font-family="Inter,Arial,sans-serif" style="display:block;width:100%;height:auto">
+<defs><marker id="fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--wind)"/></marker><marker id="fd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+<text x="24" y="28" font-size="15" font-weight="600" fill="var(--ink)">Où et comment découper la fenêtre (exemple : tube Ø 40 mm)</text>
+<text x="24" y="50" font-size="12" fill="var(--muted)">vue de dessus du tube couché</text>
+<g stroke="var(--wind)" stroke-width="2"><line x1="115" y1="62" x2="115" y2="112" marker-end="url(#fw)"/><line x1="165" y1="62" x2="165" y2="112" marker-end="url(#fw)"/></g>
+<text x="182" y="80" fill="var(--wind)">vent : il passe par-dessus la fenêtre</text>
+<rect x="60" y="120" width="580" height="56" rx="4" fill="none" stroke="var(--metalD)" stroke-width="2"/><rect x="60" y="120" width="12" height="56" fill="var(--metalD)"/>
+<rect x="90" y="138" width="100" height="20" fill="var(--ink)"/><line x1="90" y1="158" x2="190" y2="158" stroke="var(--string)" stroke-width="4"/>
+<rect x="556" y="122" width="24" height="52" fill="var(--metalD)"/>
+<g stroke="var(--ink)" stroke-width="1.2"><line x1="204" y1="138" x2="204" y2="158"/><line x1="198" y1="138" x2="210" y2="138"/><line x1="198" y1="158" x2="210" y2="158"/></g>
+<text x="216" y="146" font-weight="600" fill="var(--ink)">B ≈ 8 mm (¼ de A)</text>
+<text x="216" y="168" fill="var(--string)">bord affûté (côté où le vent repart)</text>
+<g stroke="var(--ink)" stroke-width="1.2"><line x1="90" y1="196" x2="190" y2="196" marker-start="url(#fd)" marker-end="url(#fd)"/><line x1="90" y1="180" x2="90" y2="204"/><line x1="190" y1="180" x2="190" y2="204"/><line x1="72" y1="182" x2="72" y2="204"/><line x1="72" y1="196" x2="90" y2="196"/></g>
+<text x="140" y="220" text-anchor="middle" font-weight="600" fill="var(--ink)">A ≈ 31 mm</text>
+<text x="140" y="236" text-anchor="middle" font-size="12" fill="var(--muted)">¼ du tour du tube</text>
+<text x="54" y="200" text-anchor="end" font-size="12" fill="var(--ink)">1 à 2 cm</text>
+<g stroke="var(--ink)" stroke-width="1.2"><line x1="140" y1="266" x2="556" y2="266" marker-start="url(#fd)" marker-end="url(#fd)"/><line x1="140" y1="240" x2="140" y2="274" stroke-dasharray="3 3"/><line x1="556" y1="180" x2="556" y2="274" stroke-dasharray="3 3"/><line x1="536" y1="104" x2="600" y2="104" marker-start="url(#fd)" marker-end="url(#fd)"/></g>
+<text x="348" y="258" text-anchor="middle" font-weight="600" fill="var(--ink)">L : de la fenêtre au bouchon, c’est elle qui donne la note</text>
+<text x="568" y="80" text-anchor="middle" font-weight="600" fill="var(--ink)">bouchon coulissant</text>
+<text x="568" y="96" text-anchor="middle" font-size="12" fill="var(--muted)">on le pousse ou on le tire pour accorder</text>
+<text x="66" y="112" text-anchor="middle" font-size="12" fill="var(--muted)">bouchon fixe</text>
+<line x1="24" y1="296" x2="736" y2="296" stroke="var(--line)"/>
+<text x="24" y="320" font-size="12" fill="var(--muted)">vue en coupe : le vent rase le dessus</text>
+<path d="M168 352 A40 40 0 1 1 132 352" fill="none" stroke="var(--metalD)" stroke-width="6"/>
+<line x1="60" y1="346" x2="250" y2="346" stroke="var(--wind)" stroke-width="2" marker-end="url(#fw)"/>
+<polygon points="164,349 172,349 172,358" fill="var(--string)"/>
+<text x="128" y="336" text-anchor="end" font-size="12" fill="var(--ink)">bord d’entrée</text>
+<text x="260" y="370" fill="var(--string)">bord de sortie affûté</text><line x1="176" y1="356" x2="256" y2="366" stroke="var(--muted)" stroke-width="1"/>
+<text x="400" y="346" fill="var(--ink)">Tube debout sur son bloc béton : même règle.</text>
+<text x="400" y="364" fill="var(--ink)">La fente est verticale, sur le flanc,</text>
+<text x="400" y="382" fill="var(--ink)">et le vent passe à côté sans entrer de face.</text>
+</svg></div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="harpe-tube">
+  <div class="sec">
+    <div>
+      <h2><span class="num">3</span>La harpe-tube</h2>
+      <div class="say"><b>Conseils</b>« C’est la harpe-caisse, mais la boîte est remplacée par un tube. Les cordes sont tendues tout le long du tube. Une fente dans le tube laisse sortir le son. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> un tube PVC (Ø 100 à 125 mm, 60 cm à 1,5 m), deux bouchons en bois épais, 3 à 5 cordes, des vis et des mécaniques ou boulons, une scie pour la fente.</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Découper une fente d’environ 1 cm de large sur presque toute la longueur du tube.</li><li>Enfoncer et visser un bouchon en bois à chaque bout.</li><li>Visser les accroches dans un bouchon, les mécaniques ou boulons dans l’autre.</li><li>Tendre les cordes au-dessus de la fente et les accorder sur la même note.</li></ol>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>La fente ne fait pas face au vent : tourner le tube dans ses colliers.</li><li>Le tube est serré directement contre le métal : glisser un morceau de chambre à air sous les colliers, sinon la vibration est étouffée.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un rectangle debout (le tube), un trait noir au milieu (la fente), trois lignes verticales par-dessus (les cordes), des flèches horizontales pour le vent.</div>
+    </div>
+    <div class="vis">
+      <div class="ill" data-ill="tube"></div>
+      <div class="calc"><h3>Exemple de calcul</h3><p>Même calcul que la harpe-caisse : une corde nylon de 0,5 mm par vent de 3 m/s reçoit 1 200 tourbillons par seconde. Accordée en La1 (110 Hz), elle chante sur l’harmonique 11, soit 1 210 Hz. Le <a href="#c1">calculateur de la partie 1</a> permet d’essayer d’autres cordes.</p></div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="fil-long">
+  <div class="sec">
+    <div>
+      <h2><span class="num">4</span>Le fil long chantant</h2>
+      <div class="say"><b>Conseils</b>« C’est une seule corde, mais très longue, tendue entre un mur et un poteau. Plus une corde est longue, plus elle a de notes possibles : elle chante presque avec n’importe quel vent. Le bout est attaché à un bidon qui sert de haut-parleur. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> une corde à piano de 1 mm, un point d’ancrage solide, un poteau, un tendeur à lanterne, un bidon métallique ou une tôle, des serre-câbles.</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Fixer le bidon solidement en haut du poteau.</li><li>Accrocher la corde au fond du bidon, le plus au centre possible.</li><li>À l’autre bout, accrocher la corde au tendeur, lui-même fixé au mur.</li><li>Tendre avec le tendeur jusqu’à ce que la corde ne pende plus. Pas besoin d’accorder sur une note précise.</li></ol>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Corde trop molle : tendre davantage.</li><li>Le son est trop faible : coller l’oreille au poteau pour vérifier que ça vibre, puis essayer un bidon plus grand ou une tôle.</li></ul>
+      <p><span class="lab">Sécurité :</span> fil au-dessus de 2,5 m dans un passage, rubans pour le rendre visible, ancrages validés par l’établissement.</p>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un rectangle debout à gauche (le mur), un trait debout à droite (le poteau) avec un petit cylindre en haut (le bidon), une longue ligne entre les deux (la corde).</div>
+    </div>
+    <div class="vis">
+      <div class="ill" data-ill="fil"></div>
+      <div class="anim" data-anim="wire" style="min-height:180px"><canvas aria-label="Animation : un fil long qui frémit sur plusieurs harmoniques"></canvas></div>
+      <p class="cap">Un fil long frémit sur plusieurs harmoniques à la fois. C’est ce qui donne ce son de chœur lointain.</p>
+      <div class="calc" id="c3">
+        <h3>Exemple de calcul : pourquoi le fil long chante toujours</h3>
+        <div class="ctl">
+          <div><label for="c3l">Longueur : <span id="c3l-l"></span> m</label><input id="c3l" type="range" min="2" max="20" step="1" value="10"></div>
+          <div><label for="c3t">Tension : <span id="c3t-l"></span> kg</label><input id="c3t" type="range" min="5" max="30" step="1" value="15"></div>
+        </div>
+        <ol class="steps" id="c3s"></ol>
+      </div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="deflecteurs">
+  <div class="sec">
+    <div>
+      <h2><span class="num">5</span>La harpe à déflecteurs</h2>
+      <div class="say"><b>Conseils</b>« C’est un entonnoir à vent. Deux panneaux en forme de V ramènent le vent vers une petite harpe placée au fond du V. Le passage se rétrécit, donc l’air accélère, comme l’eau d’un tuyau quand on pince le bout. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> deux panneaux (contreplaqué, tôle, panneaux de récupération) de 60 à 120 cm, une petite harpe-caisse ou harpe-tube, des tasseaux ou un cadre pour tout tenir ensemble.</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Fabriquer d’abord une petite harpe qui chante au ventilateur.</li><li>Assembler les deux panneaux en V, avec une ouverture de 10 à 20 cm au fond.</li><li>Placer la harpe au fond du V, les cordes en travers du passage.</li><li>Orienter l’ouverture large du V vers le vent dominant.</li></ol>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Le V ne fait pas face au vent : le relevé du vent avec un ruban témoin dit où le tourner.</li><li>Le fond du V est trop large : rapprocher les panneaux.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe</span> (vue de dessus) <span class="lab">:</span> deux traits en forme de V couché, un petit carré au fond du V (la harpe), des flèches écartées qui entrent et des flèches serrées qui sortent.</div>
+    </div>
+    <div class="vis">
+      <div class="anim" data-anim="venturi" style="min-height:280px"><canvas aria-label="Animation vue de dessus : l’air accélère en entrant dans le V"></canvas></div>
+      <p class="cap">Vue de dessus. Les traits s’allongent quand l’air accélère au fond du V, là où se trouve la harpe.</p>
+      <div class="calc" id="c4">
+        <h3>Exemple de calcul : combien le vent accélère</h3>
+        <div class="ctl">
+          <div><label for="c4e">Ouverture du V : <span id="c4e-l"></span> cm</label><input id="c4e" type="range" min="40" max="150" step="5" value="100"></div>
+          <div><label for="c4c">Fond du V : <span id="c4c-l"></span> cm</label><input id="c4c" type="range" min="5" max="40" step="1" value="20"></div>
+        </div>
+        <ol class="steps" id="c4s"></ol>
+      </div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="girouette">
+  <div class="sec">
+    <div>
+      <h2><span class="num">6</span>La harpe-girouette</h2>
+      <div class="say"><b>Conseils</b>« C’est une harpe qui tourne toute seule pour se mettre face au vent, comme une girouette sur un toit. Les cordes sont tendues sur une roue de vélo. Une grande aile à l’arrière, l’empennage, la fait pivoter. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> une jante de vélo sans rayons, une barre métallique ou un tasseau pour le bras, une tôle ou une plaque de plexi pour l’empennage, un mât, un pivot (un moyeu de vélo ou un roulement de skate), 4 à 6 cordes.</p>
+      <h3>Fabriquer en 4 étapes</h3>
+      <ol><li>Tendre les cordes en travers de la jante, toutes parallèles.</li><li>Fixer la jante au bout d’un bras, et l’empennage à l’autre bout.</li><li>Monter le bras sur le pivot, tout près de la jante (l’empennage doit être loin du pivot).</li><li>Planter le mât et souffler ou ventiler : l’ensemble doit tourner seul, la jante face au vent.</li></ol>
+      <h3>Si ça ne chante pas, ou ne tourne pas</h3>
+      <ul><li>Le pivot frotte : graisser, ou prendre un roulement de meilleure qualité.</li><li>L’ensemble penche : ajouter un contrepoids pour équilibrer.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> un cercle (la jante) avec quelques traits verticaux dedans (les cordes), un trait horizontal vers la droite (le bras), un triangle au bout (l’empennage), un trait vertical sous le bras (le mât).</div>
+    </div>
+    <div class="vis">
+      <div class="ill" data-ill="girouette"></div>
+      <div class="anim" data-anim="vane" style="min-height:280px"><canvas aria-label="Animation vue de dessus : la girouette suit le vent qui tourne"></canvas></div>
+      <p class="cap">Vue de dessus. Le vent change de direction, l’empennage pousse le bras et la jante revient face au vent. Pourquoi l’empennage loin du pivot ? Plus il est loin, plus il a de force pour faire tourner l’ensemble, comme une clé longue.</p>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="rubans">
+  <div class="sec">
+    <div>
+      <h2><span class="num">7</span>Les rubans chantants</h2>
+      <div class="say"><b>Conseils</b>« Au lieu d’une corde, on tend un ruban plat. Le vent le fait battre et bourdonner, comme un brin d’herbe qu’on fait siffler entre ses pouces. C’est l’essai le plus rapide : il marche en cinq minutes. »</div>
+      <p><span class="lab">Ce qu’il faut :</span> de la bande de cassette audio ou de VHS, ou des élastiques larges, deux poteaux, deux chaises ou deux clous.</p>
+      <h3>Fabriquer en 3 étapes</h3>
+      <ol><li>Tendre un ruban de 1 à 3 m entre deux points fixes, sans trop serrer.</li><li>Le placer en travers du vent, ou devant un ventilateur.</li><li>Essayer en vrillant le ruban d’un demi-tour : le son change.</li></ol>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Trop tendu ou pas assez : essayer plusieurs tensions, c’est l’affaire de quelques secondes.</li><li>Le ruban est dans l’axe du vent : le tourner pour que l’air le traverse.</li></ul>
+      <p><span class="lab">Bon à savoir :</span> le son est plus un bourdonnement qu’une note. C’est parfait pour la séance 1, pour montrer le principe tout de suite.</p>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> deux traits debout (les poteaux), deux ou trois lignes ondulées entre eux (les rubans), des flèches en biais pour le vent.</div>
+    </div>
+    <div class="vis">
+      <div class="anim" data-anim="ribbons" style="min-height:260px"><canvas aria-label="Animation : des rubans tendus qui ondulent et se vrillent"></canvas></div>
+      <p class="cap">Le ruban ondule et se vrille. Une demi-torsion change sa façon de battre, donc le son.</p>
+      <div class="ill" data-ill="rubans"></div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="objet-detourne">
+  <div class="sec">
+    <div>
+      <h2><span class="num">8</span>L’objet détourné : le skate et la bassine</h2>
+      <p>L’idée est simple : <b>on remplace la boîte de la harpe-caisse par un objet trouvé.</b> Les cordes, les chevalets et les accroches restent les mêmes. Seul le « haut-parleur » change. Le skate et la bassine ne sont que deux exemples.</p>
+      <div class="say"><b>Conseils</b>« Une corde seule ne fait presque pas de bruit. Il lui faut quelque chose qui vibre avec elle et pousse l’air. Ce peut être une planche fine et rigide, comme une planche de skate, ou un objet creux, comme une bassine. On tend les cordes dessus, et c’est l’objet qui chante. »</div>
+      <p><span class="lab">La planche de skate :</span> on retire les roues. On colle deux chevalets sur le dessus, un à chaque bout, puis on tend 4 ou 5 cordes d’un bout à l’autre, comme sur une guitare. La planche est mince et rigide, elle vibre facilement : c’est elle qui rend le son plus fort. On la pose sur deux cales, ou on la fixe sur un poteau.</p>
+      <p><span class="lab">La bassine :</span> une bassine métallique ou en plastique dur. On tend les cordes en travers de son ouverture, d’un bord à l’autre, comme un filet sur un cercle, en les accrochant au rebord avec des vis ou des pinces. Quand les cordes vibrent, elles font vibrer le rebord, et toute la bassine résonne comme une caisse. Grand volume d’air, donc son plus grave et plus rond.</p>
+      <p><span class="lab">Le test, avant de construire :</span> tapoter l’objet avec le doigt et écouter. S’il sonne et résonne, il fera un bon résonateur. S’il sonne mat, comme un parpaing, il ne fera pas l’affaire.</p>
+      <p><span class="lab">D’autres idées :</span> une vieille guitare sans manche, un tiroir, une palette, un cadre de fenêtre, un bidon.</p>
+      <h3>Si ça ne chante pas</h3>
+      <ul><li>Les chevalets sont collés sur une partie molle ou cassée : les déplacer sur une partie saine et rigide.</li><li>L’objet touche le sol ou un mur : le surélever sur des cales pour qu’il vibre librement.</li></ul>
+      <div class="box sch"><span class="lab">Schéma de principe :</span> à gauche, un rectangle aux bouts arrondis (le skate) avec deux petits traits (les chevalets) et des lignes par-dessus (les cordes). À droite, une bassine dessinée comme un trapèze à l’envers avec une ellipse en haut, et des lignes qui traversent l’ellipse (les cordes).</div>
+    </div>
+    <div class="vis">
+      <div class="ill" data-ill="recup"></div>
+      <div class="calc"><h3>Le test du tapotement, en mesure</h3><p>Tapoter l’objet près du micro du téléphone, avec phyphox en « Spectre audio ». Un bon résonateur montre des pics nets qui durent ; un mauvais ne montre qu’un bruit bref et plat. Comparer deux objets en classe prend deux minutes.</p></div>
+    </div>
+  </div>
+  <a class="top" href="#toc">Retour au sommaire</a>
+</section>
+
+<section id="calculs">
+  <h2>Les calculs en un coup d’œil</h2>
+  <p class="sub">Quatre formules suffisent. Chacune a un exemple chiffré et un calculateur dans la partie concernée.</p>
+  <div class="cards">
+    <div class="box"><h3>Combien de tourbillons par seconde ?</h3><div class="formula">f ≈ 0,2 × vent ÷ diamètre</div><p>Vent en m/s, diamètre en mètres. Exemple : vent 3 m/s, corde 0,5 mm = 0,0005 m. f ≈ 0,2 × 3 ÷ 0,0005 = 1 200 Hz.</p><a href="#c1">Calculateur, partie 1</a></div>
+    <div class="box"><h3>Sur quelle note chante la corde ?</h3><div class="formula">n ≈ tourbillons ÷ accord</div><p>On arrondit au nombre entier le plus proche. Exemple : 1 200 ÷ 110 ≈ 10,9, donc n = 11 et la note vaut 11 × 110 = 1 210 Hz.</p><a href="#c1">Calculateur, partie 1</a></div>
+    <div class="box"><h3>Quelle longueur de tube ?</h3><div class="formula">L ≈ vitesse du son ÷ (4 × note)</div><p>Vitesse du son ≈ 343 m/s à 20 °C. Exemple : Sol2, 196 Hz. L ≈ 343 ÷ 784 ≈ 0,44 m, puis on ajuste avec le bouchon.</p><a href="#c2">Calculateur, partie 2</a></div>
+    <div class="box"><h3>Quelle taille de fenêtre ?</h3><div class="formula">A ≈ tour du tube ÷ 4 · B ≈ A ÷ 4</div><p>Tour du tube = 3,14 × diamètre. Exemple : Ø 40 mm, tour ≈ 126 mm. A ≈ 31 mm, B ≈ 8 mm.</p><a href="#c2">Calculateur, partie 2</a></div>
+  </div>
+  <p class="sub" style="margin-top:14px">Les notes suivent la notation française : La3 = 440 Hz. Beaucoup d’applications, dont les accordeurs, appellent ce même La « A4 ». Le numéro change, pas la fréquence : fiez-vous aux hertz.</p>
+</section>
+
+<section id="questions">
+  <h2>Questions et réponses simples</h2>
+  <details><summary>Pourquoi ça ne fait aucun bruit ?</summary><p>Soit le vent est trop faible ou trop irrégulier, soit la corde est trop épaisse ou trop tendue. Essayer au ventilateur avec une corde plus fine.</p></details>
+  <details><summary>Pourquoi on entend des notes aiguës alors que la corde est accordée grave ?</summary><p>La corde ne joue pas sa note de base. Elle se découpe en plusieurs morceaux qui vibrent chacun : ce sont les harmoniques, toujours plus aigus. L’<a href="#harpe-caisse">animation de la partie 1</a> le montre.</p></details>
+  <details><summary>Pourquoi la note change toute seule ?</summary><p>Le vent change de vitesse. Plus il souffle fort, plus les tourbillons sont rapides, et la corde saute sur une note plus aiguë.</p></details>
+  <details><summary>Pourquoi accorder toutes les cordes sur la même note ?</summary><p>Pour que les sons s’accordent entre eux. Toutes les cordes « parlent la même langue » : le résultat n’est jamais faux.</p></details>
+  <details><summary>À quoi sert la boîte ?</summary><p>Une corde seule est presque muette. La boîte vibre avec elle et pousse beaucoup plus d’air : c’est le haut-parleur.</p></details>
+  <details><summary>Pourquoi notre tube avec un ballon ne marche pas avec le vent ?</summary><p>Le ballon demande qu’on souffle fort, comme dans une trompette. Le vent pousse beaucoup trop doucement. Les tubes éoliens utilisent un bord vif, qui réagit au moindre souffle.</p></details>
+  <details><summary>Où placer notre objet dans la cour ?</summary><p>Là où le vent est canalisé et régulier : un passage, un angle de bâtiment, un point haut. Jamais juste derrière un mur. Un ruban témoin montre où l’air passe bien.</p></details>
+  <details><summary>Comment savoir quelle note on obtient ?</summary><p>Avec phyphox : « Autocorrélation audio » affiche la fréquence et la note.</p></details>
+</section>
+</main>
+<footer class="wrap">Faire chanter le vent · guide du professeur · les calculs sont des ordres de grandeur, à vérifier par l’essai et la mesure.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=(x,d=0)=>isFinite(x)?x.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:0}):'—';
+const NOTES=['Do','Do#','Ré','Ré#','Mi','Fa','Fa#','Sol','Sol#','La','La#','Si'];
+const note=f=>{const m=Math.round(69+12*Math.log2(f/440));return NOTES[((m%12)+12)%12]+(Math.floor(m/12)-2)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* colours for canvas */
+const probe=document.createElement('span');probe.style.display='none';document.body.appendChild(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let PAL={};const refreshPal=()=>{PAL={bg:col('--bg'),ink:col('--ink'),muted:col('--muted'),wind:col('--wind'),str:col('--string'),panel:col('--panel'),line:col('--line'),metal:col('--metalD'),wood:col('--woodD')}};refreshPal();
+new MutationObserver(refreshPal).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',refreshPal);
+const fit=cv=>{const r=cv.parentElement.getBoundingClientRect(),d=devicePixelRatio||1,w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(cv.width!==w*d||cv.height!==h*d){cv.width=w*d;cv.height=h*d}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return{c,w,h}};
+
+/* illustrations */
+const KS={ink:'var(--ink)',muted:'var(--muted)',wind:'var(--wind)',str:'var(--string)',wood:'var(--wood)',woodT:'var(--woodT)',woodD:'var(--woodD)',metal:'var(--metal)',metalD:'var(--metalD)',sky:'var(--sky)',ground:'var(--ground)',hi:'var(--hi)'};
+const ARR=(K,x1,y1,x2,y2,w=2.2)=>{const a=Math.atan2(y2-y1,x2-x1),hl=11,hw=6,bx=x2-hl*Math.cos(a),by=y2-hl*Math.sin(a),sn=Math.sin(a),cs=Math.cos(a);return `<line x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${K.wind}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${(bx+hw*sn).toFixed(1)},${(by-hw*cs).toFixed(1)} ${(bx-hw*sn).toFixed(1)},${(by+hw*cs).toFixed(1)}" fill="${K.wind}"/>`};
+const LAB=(K,x,y,tx,ty,t,an='start')=>K.nolab?'':`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty}" stroke="${K.ink}" stroke-width="1" opacity=".55"/><circle cx="${x}" cy="${y}" r="2.6" fill="${K.ink}"/><text x="${an==='end'?tx-5:an==='middle'?tx:tx+5}" y="${an==='middle'?ty-6:ty+4}" font-size="13.5" font-family="Inter,Arial,sans-serif" text-anchor="${an}" fill="${K.ink}" paint-order="stroke" stroke="${K.sky}" stroke-width="4" stroke-linejoin="round">${esc(t)}</text>`;
+const TXT=(K,x,y,t)=>K.nolab?'':`<text x="${x}" y="${y}" font-size="13.5" font-family="Inter,Arial,sans-serif" fill="${K.ink}" paint-order="stroke" stroke="${K.sky}" stroke-width="4">${esc(t)}</text>`;
+const P=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+const ILL={
+caisse:K=>{const P0=[90,172],u=[390,-50],v=[72,40],h=46,pt=(a,b,dy=0)=>[P0[0]+a*u[0]+b*v[0],P0[1]+a*u[1]+b*v[1]+dy];let s=`<ellipse cx="330" cy="324" rx="250" ry="9" fill="${K.ink}" opacity=".12"/>`;
+ for(const a of[.15,.85]){const p=pt(a,1,h);s+=`<path d="M${p[0]-16} 320 L${p[0]} ${p[1]} L${p[0]+16} 320" fill="none" stroke="${K.woodD}" stroke-width="6" stroke-linecap="round"/>`}
+ s+=`<polygon points="${P([pt(0,1),pt(1,1),pt(1,1,h),pt(0,1,h)])}" fill="${K.wood}"/><polygon points="${P([pt(1,0),pt(1,1),pt(1,1,h),pt(1,0,h)])}" fill="${K.woodD}"/><polygon points="${P([pt(0,0),pt(1,0),pt(1,1),pt(0,1)])}" fill="${K.woodT}"/>`;
+ const c=pt(.33,.5);s+=`<ellipse cx="${c[0]}" cy="${c[1]}" rx="21" ry="11" transform="rotate(-6 ${c[0]} ${c[1]})" fill="${K.ink}" opacity=".78"/>`;
+ for(const a of[.06,.94]){const p1=pt(a,.08),p2=pt(a,.92);s+=`<line x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${K.woodD}" stroke-width="6" stroke-linecap="round"/>`}
+ for(let i=0;i<9;i++){const t=.14+i*.09,a=pt(.02,t,-3),b=pt(.985,t,-3);s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${K.str}" stroke-width="1.3"/><circle cx="${b[0]}" cy="${b[1]}" r="3.2" fill="${K.metalD}"/>`}
+ for(const a of[.3,.55,.8]){const p=pt(a,-1.7),q=pt(a,-.35);s+=ARR(K,p[0],p[1],q[0],q[1])}
+ s+=LAB(K,...pt(.33,.5),210,290,'rosace')+LAB(K,...pt(.06,.85),110,264,'chevalet')+LAB(K,...pt(.6,.4,-3),430,290,'cordes à l’unisson')+LAB(K,...pt(.985,.5,-3),430,40,'mécaniques ou boulons')+LAB(K,...pt(.75,.9,10),300,345,'caisse en bois de récupération');return s},
+tube:K=>{let s=`<ellipse cx="300" cy="322" rx="200" ry="7" fill="${K.ink}" opacity=".1"/>`;
+ const tb=(cx,y0,y1,w,op)=>{const l=cx-w/2;return `<g opacity="${op}"><rect x="${cx-4}" y="${y1}" width="8" height="${330-y1}" fill="${K.woodD}"/><rect x="${l}" y="${y0}" width="${w}" height="${y1-y0}" fill="${K.metal}"/><rect x="${l+4}" y="${y0}" width="${w*.18}" height="${y1-y0}" fill="${K.hi}" opacity=".45"/><rect x="${l}" y="${y0}" width="${w}" height="12" fill="${K.wood}"/><ellipse cx="${cx}" cy="${y0}" rx="${w/2}" ry="7" fill="${K.woodT}"/><rect x="${l}" y="${y1-12}" width="${w}" height="12" fill="${K.wood}"/><rect x="${cx-4}" y="${y0+28}" width="8" height="${y1-y0-56}" fill="${K.ink}" opacity=".8"/>${[-6,0,6].map(o=>`<line x1="${cx+o}" y1="${y0+6}" x2="${cx+o}" y2="${y1-6}" stroke="${K.str}" stroke-width="1.3"/>`).join('')}</g>`};
+ s+=tb(525,130,300,38,.6)+tb(577,170,300,30,.5)+tb(250,64,300,50,1);for(const y of[120,180,240])s+=ARR(K,40,y,196,y);
+ s+=LAB(K,256,110,320,100,'cordes')+LAB(K,250,190,320,178,'fente-bouche face au vent')+LAB(K,268,250,320,250,'tube PVC ou bambou')+LAB(K,250,294,320,296,'bouchon en bois');return s},
+orgue:K=>{let s=`<ellipse cx="300" cy="324" rx="220" ry="7" fill="${K.ink}" opacity=".1"/><rect x="104" y="80" width="11" height="250" fill="${K.woodD}"/><rect x="495" y="80" width="11" height="250" fill="${K.woodD}"/>`;
+ const T=[[110,370],[160,320],[210,270],[260,220]];
+ for(const[y,L]of T){const x=130;s+=`<rect x="${x}" y="${y-13}" width="${L}" height="26" rx="5" fill="${K.metal}"/><rect x="${x}" y="${y-11}" width="${L}" height="6" fill="${K.hi}" opacity=".5"/><rect x="${x}" y="${y-13}" width="10" height="26" fill="${K.wood}"/><rect x="${x+L-10}" y="${y-13}" width="10" height="26" fill="${K.wood}"/><polygon points="${x+26},${y-13} ${x+46},${y-13} ${x+40},${y-2} ${x+26},${y-2}" fill="${K.ink}" opacity=".85"/><line x1="115" y1="${y}" x2="130" y2="${y}" stroke="${K.woodD}" stroke-width="3"/>`}
+ for(const y of[92,142,192,242])s+=ARR(K,20,y,150,y,1.8);
+ s+=LAB(K,166,104,200,40,'bouche à bord vif (biseau)')+LAB(K,495,110,540,60,'bouchon : tube fermé','end')+LAB(K,300,260,280,300,'plus long = plus grave : L ≈ c / 4f')+TXT(K,20,70,'le vent rase la bouche');return s},
+girouette:K=>{const cx=230,cy=150,rx=60,ry=72;let s=`<rect x="306" y="150" width="9" height="180" fill="${K.metalD}"/><line x1="${cx+rx}" y1="${cy}" x2="470" y2="${cy}" stroke="${K.metalD}" stroke-width="6"/><polygon points="462,150 540,100 560,100 560,200 540,200" fill="${K.metal}" stroke="${K.metalD}"/>`;
+ for(const x of[198,214,230,246,262]){const k=Math.sqrt(1-((x-cx)/rx)**2)*ry;s+=`<line x1="${x}" y1="${cy-k+4}" x2="${x}" y2="${cy+k-4}" stroke="${K.str}" stroke-width="1.4"/>`}
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${K.metalD}" stroke-width="7"/><circle cx="310" cy="150" r="8" fill="${K.ink}"/>`;for(const y of[110,150,190])s+=ARR(K,30,y,158,y);
+ s+=LAB(K,cx,cy-ry,120,42,'jante de vélo')+LAB(K,246,190,150,290,'cordes tendues sur la jante')+LAB(K,310,150,340,214,'pivot')+LAB(K,520,150,520,250,'empennage','middle');return s},
+fil:K=>{let s=`<rect x="0" y="30" width="70" height="290" fill="${K.metalD}" opacity=".55"/><rect x="497" y="140" width="12" height="190" fill="${K.woodD}"/>`;
+ s+=`<rect x="466" y="160" width="74" height="78" fill="${K.metal}"/><rect x="470" y="160" width="14" height="78" fill="${K.hi}" opacity=".45"/><ellipse cx="503" cy="238" rx="37" ry="9" fill="${K.metalD}"/><ellipse cx="503" cy="160" rx="37" ry="9" fill="${K.metal}" stroke="${K.metalD}"/>`;
+ s+=`<line x1="70" y1="90" x2="503" y2="158" stroke="${K.str}" stroke-width="2"/><circle cx="70" cy="90" r="5" fill="${K.ink}"/>`;for(const x of[200,290,380])s+=ARR(K,x-30,30,x,96+(x-70)*.157-14);
+ s+=LAB(K,70,90,110,40,'ancrage mural')+LAB(K,300,123,270,260,'corde à piano, 5 à 20 m, tendeur')+LAB(K,540,200,590,268,'bidon résonateur','end');return s},
+venturi:K=>{let s=TXT(K,24,30,'vue de dessus');
+ s+=`<line x1="150" y1="58" x2="360" y2="164" stroke="${K.woodD}" stroke-width="11" stroke-linecap="round"/><line x1="150" y1="322" x2="360" y2="216" stroke="${K.woodD}" stroke-width="11" stroke-linecap="round"/><rect x="366" y="152" width="44" height="76" rx="3" fill="${K.woodT}" stroke="${K.woodD}"/>${[374,382,390,398,406].map(x=>`<line x1="${x}" y1="156" x2="${x}" y2="224" stroke="${K.str}" stroke-width="1.4"/>`).join('')}`;
+ for(const y of[100,145,190,235,280])s+=ARR(K,30,y,118,y,1.6);for(const y of[176,190,204])s+=ARR(K,420,y,575,y,3.4);
+ s+=LAB(K,250,108,280,50,'panneaux en V')+LAB(K,388,152,430,110,'harpe au col du V')+TXT(K,395,262,'vent accéléré sur les cordes');return s},
+rubans:K=>{let s=`<rect x="104" y="80" width="11" height="250" fill="${K.woodD}"/><rect x="485" y="80" width="11" height="250" fill="${K.woodD}"/>`;
+ for(const[y0,ph]of[[125,0],[180,1.3],[235,2.4]]){const up=[],dn=[];for(let x=115;x<=485;x+=5){const t=(x-115)/370,w=7*Math.cos(t*Math.PI*2.5+ph),yy=y0+6*Math.sin(t*Math.PI*4+ph);up.push([x,yy-w]);dn.unshift([x,yy+w])}s+=`<polygon points="${P(up.concat(dn))}" fill="${K.str}" opacity=".85"/>`}
+ for(const x of[220,330,440])s+=ARR(K,x-34,36,x,104);
+ s+=LAB(K,300,125,300,62,'bande de cassette ou de VHS','middle')+LAB(K,260,184,140,290,'demi-torsion : le son change');return s},
+recup:K=>{let s=`<g transform="translate(70 196) skewY(-8)"><rect x="0" y="10" width="270" height="44" rx="22" fill="${K.woodD}"/><rect x="0" y="0" width="270" height="44" rx="22" fill="${K.woodT}"/>${[12,18,24,30].map(y=>`<line x1="24" y1="${y}" x2="246" y2="${y}" stroke="${K.str}" stroke-width="1.3"/>`).join('')}</g><rect x="108" y="255" width="28" height="30" fill="${K.metalD}"/><rect x="290" y="226" width="28" height="30" fill="${K.metalD}"/>`;
+ s+=`<path d="M385 210 L405 312 L525 312 L545 210 Z" fill="${K.metal}"/><ellipse cx="465" cy="210" rx="80" ry="20" fill="${K.metalD}"/>`;for(const o of[-12,-4,4,12])s+=`<line x1="392" y1="${210+o}" x2="538" y2="${210+o*.6}" stroke="${K.str}" stroke-width="1.4"/>`;
+ for(const y of[90,130])s+=ARR(K,30,y,170,y+40);
+ s+=LAB(K,170,190,140,60,'planche de skate')+LAB(K,500,300,560,350,'bassine : son grave','end');return s}};
+
+$$('[data-ill]').forEach(el=>{const k=el.dataset.ill,plan=k==='venturi';el.innerHTML=`<svg viewBox="0 0 600 380" role="img" aria-label="Illustration légendée"><rect width="600" height="380" fill="var(--sky)"/>${plan?'':'<rect y="318" width="600" height="62" fill="var(--ground)"/>'}${ILL[k]({...KS,nolab:false})}</svg>`});
+
+/* ---------- state from calculators ---------- */
+const st={pv:3,c1v:3,c1d:.5,c1f:110,c2n:196,c2d:40,c2t:12,c3l:10,c3t:15,c4e:100,c4c:20};
+
+/* ---------- animations ---------- */
+const A={};
+/* vortex */
+{const V={p:[],k:[],dye:[],t:0,shed:0,side:1,w:0,h:0};let G0={R:10,cx:0,cy:0};const dW=.5;
+ const par=()=>{const f=.2*st.pv/(dW/1000),z=Math.min(1,Math.max(0,(Math.log(f)-Math.log(30))/(Math.log(12000)-Math.log(30))));return{f,visF:.3+1.3*z,U:30+st.pv*12}};
+ const init=(w,h)=>{V.w=w;V.h=h;V.p=Array.from({length:Math.round(w*h/1100)},()=>({x:Math.random()*w,y:Math.random()*h,px:0,py:0}));V.p.forEach(q=>{q.px=q.x;q.py=q.y});V.k=[];V.dye=[]};
+ const step=(dt,w,h)=>{const p=par(),R=Math.min(h*.12,Math.max(8,(9+dW*9)*h/340)),cx=w*.2;V.t+=dt;const cy=h/2+Math.sin(2*Math.PI*p.visF*V.t)*(R*.25+2);
+  V.shed+=dt;const per=1/(2*p.visF);if(V.shed>=per){V.shed-=per;V.side*=-1;V.k.push({x:cx+R*1.3,y:cy+V.side*R*.9,s:V.side<0?1:-1,a:0})}
+  const G=p.U*R*2.2;for(const k of V.k){k.x+=.78*p.U*dt;k.y+=(k.y>h/2?1:-1)*p.U*.03*dt;k.a+=dt}V.k=V.k.filter(k=>k.x<w+80);
+  const R2=R*R,core=(R*.7)**2;
+  const vel=(x,y)=>{const dx=x-cx,dy=y-cy,r2=dx*dx+dy*dy;let u=p.U,vv=0;if(r2>R2){const r4=r2*r2;u=p.U*(1-R2*(dx*dx-dy*dy)/r4);vv=-p.U*2*R2*dx*dy/r4}
+   for(const k of V.k){const ex=x-k.x,ey=y-k.y,qq=ex*ex+ey*ey+core,g=G*k.s*Math.exp(-k.a*.3);u+=-g*ey/qq;vv+=g*ex/qq}return[u,vv]};
+  for(const q of V.p){const[u,vv]=vel(q.x,q.y);q.px=q.x;q.py=q.y;q.x+=u*dt;q.y+=vv*dt;
+   if(q.x>w+4||q.x<-6||q.y<-6||q.y>h+6||((q.x-cx)**2+(q.y-cy)**2)<R2*.9){q.x=Math.random()*8;q.y=Math.random()*h;q.px=q.x;q.py=q.y}}
+  for(let i=0;i<3;i++)for(const sg of[-1,1])V.dye.push({x:cx+R*(.1+Math.random()*.3),y:cy+sg*R*(1.02+Math.random()*.08)});
+  for(const q of V.dye){const[u,vv]=vel(q.x,q.y);q.x+=u*dt;q.y+=vv*dt}
+  V.dye=V.dye.filter(q=>q.x<w+4&&q.y>-4&&q.y<h+4&&((q.x-cx)**2+(q.y-cy)**2)>=R2*.8);if(V.dye.length>4000)V.dye.splice(0,V.dye.length-4000);return{R,cx,cy}};
+ A.vortex=(cv,dt)=>{const{c,w,h}=fit(cv);if(w!==V.w||h!==V.h){init(w,h);for(let i=0;i<300;i++)G0=step(1/60,w,h)}if(dt>0)G0=step(dt,w,h);
+  c.globalAlpha=dt>0?.3:1;c.fillStyle=PAL.panel;c.fillRect(0,0,w,h);
+  c.globalAlpha=.4;c.strokeStyle=PAL.wind;c.lineWidth=1.2;c.beginPath();for(const q of V.p){c.moveTo(q.px,q.py);c.lineTo(q.x+(q.x===q.px?1:0),q.y)}c.stroke();
+  c.globalAlpha=.85;c.fillStyle=PAL.wind;for(const q of V.dye)c.fillRect(q.x-1,q.y-1,2.2,2.2);c.globalAlpha=1;
+  c.beginPath();c.arc(G0.cx,G0.cy,G0.R,0,7);c.fillStyle=PAL.str;c.fill();c.strokeStyle=PAL.bg;c.lineWidth=2;c.stroke()}}
+/* string standing wave */
+const c1=()=>{const fv=.2*st.c1v/(st.c1d/1000);return{fv,n:Math.max(1,Math.round(fv/st.c1f))}};
+A.string=(cv,dt,t)=>{const{c,w,h}=fit(cv),r=c1(),n=Math.min(r.n,30),x0=30,x1=w-30,y=h/2+8,Am=h*.28;c.clearRect(0,0,w,h);
+ c.strokeStyle=PAL.line;c.setLineDash([4,4]);c.lineWidth=1;c.beginPath();for(let x=x0;x<=x1;x+=2){const s=(x-x0)/(x1-x0);c.lineTo(x,y+Am*Math.sin(n*Math.PI*s))}for(let x=x1;x>=x0;x-=2){const s=(x-x0)/(x1-x0);c.lineTo(x,y-Am*Math.sin(n*Math.PI*s))}c.stroke();c.setLineDash([]);
+ const ph=RM.matches?1:Math.cos(t*2*Math.PI*1.1);c.strokeStyle=PAL.str;c.lineWidth=2.4;c.beginPath();for(let x=x0;x<=x1;x+=2){const s=(x-x0)/(x1-x0);c.lineTo(x,y+Am*Math.sin(n*Math.PI*s)*ph)}c.stroke();
+ c.fillStyle=PAL.ink;for(const bx of[x0,x1]){c.beginPath();c.moveTo(bx,y);c.lineTo(bx-8,y+16);c.lineTo(bx+8,y+16);c.fill()}
+ c.font='600 14px Inter,sans-serif';c.fillStyle=PAL.ink;c.fillText(r.fv<st.c1f*.8?'Vent trop faible : la corde reste muette':`Harmonique n = ${r.n} : ${Math.min(r.n,30)} fuseaux`,x0,24)};
+/* edge-tone jet */
+A.jet=(cv,dt,t)=>{const{c,w,h}=fit(cv);c.fillStyle=PAL.panel;c.fillRect(0,0,w,h);const r=Math.min(h*.32,w*.2),cx=w*.5,cy=h*.6,yT=cy-r,gap=r*.45,xe=cx-gap/2,xl=cx+gap/2,f=RM.matches?0:1.3,ph=Math.sin(2*Math.PI*f*t);
+ const pulse=.5+.5*Math.sin(2*Math.PI*f*t-1.2);c.fillStyle=PAL.wind;for(let i=3;i>0;i--){c.globalAlpha=.05+.07*pulse;c.beginPath();c.arc(cx,cy,r*.28*i,0,7);c.fill()}c.globalAlpha=1;
+ c.strokeStyle=PAL.metal;c.lineWidth=7;c.beginPath();const a1=-Math.PI/2+Math.asin(gap/2/r),a0=-Math.PI/2-Math.asin(gap/2/r);c.arc(cx,cy,r,a1,a0+2*Math.PI);c.stroke();
+ c.fillStyle=PAL.str;c.beginPath();c.moveTo(xl-2,yT-1);c.lineTo(xl+12,yT-4);c.lineTo(xl+12,yT+8);c.closePath();c.fill();
+ c.lineWidth=3;c.strokeStyle=PAL.wind;c.beginPath();c.moveTo(16,yT-10);for(let x=16;x<=xl;x+=3){const k=Math.max(0,(x-xe)/(xl-xe));c.lineTo(x,yT-10+k*k*(ph*22+6))}c.stroke();
+ const inside=ph>0;c.globalAlpha=inside?.95:.2;c.beginPath();c.moveTo(xl,yT+12);c.quadraticCurveTo(xl+r*.3,yT+r*.5,cx+r*.2,cy);c.stroke();
+ c.globalAlpha=inside?.2:.95;c.beginPath();c.moveTo(xl,yT-16);c.quadraticCurveTo(xl+r*.6,yT-26,w-16,yT-30);c.stroke();c.globalAlpha=1;
+ c.font='13px Inter,sans-serif';c.fillStyle=PAL.ink;c.fillText(inside?'le jet entre dans le tube':'le jet passe dehors',16,24);c.fillStyle=PAL.muted;c.fillText('bord tranchant',xl+16,yT+20)};
+/* long wire */
+{const modes=[7,8,9,10,11,12,13].map((k,i)=>({k,a:.3+.7*Math.abs(Math.sin(i*2.3)),w:.6+.2*i,p:i*1.7}));
+ A.wire=(cv,dt,t)=>{const{c,w,h}=fit(cv);c.clearRect(0,0,w,h);const x0=40,x1=w-70,y=h*.45,Am=h*.12;c.fillStyle=PAL.line;c.fillRect(0,20,x0,h-40);
+  c.strokeStyle=PAL.str;c.lineWidth=2;c.beginPath();for(let x=x0;x<=x1;x+=2){const s=(x-x0)/(x1-x0);let d=0;for(const m of modes)d+=m.a*Math.sin(m.k*Math.PI*s)*Math.sin(m.w*t*(RM.matches?0:1)*2+m.p);c.lineTo(x,y+d*Am/3)}c.stroke();
+  c.fillStyle=PAL.metal;c.fillRect(x1,y-22,46,44);c.fillRect(x1+20,y+22,6,h-y-30);c.font='13px Inter,sans-serif';c.fillStyle=PAL.muted;c.fillText('mur',4,h-6);c.fillText('bidon',x1,y-30)}}
+/* venturi */
+{const P=Array.from({length:220},()=>({x:Math.random(),s:Math.random()*2-1}));
+ A.venturi=(cv,dt)=>{const{c,w,h}=fit(cv);c.fillStyle=PAL.panel;c.fillRect(0,0,w,h);const cy=h/2,E=Math.min(h*.8,st.c4e*2.2),C=Math.max(10,E*st.c4c/st.c4e),xa=w*.25,xb=w*.62;
+  const width=x=>x<xa?E:x<xb?E+(C-E)*(x-xa)/(xb-xa):C+(x-xb)*.25;const U0=60;
+  c.strokeStyle=PAL.wood;c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(xa,cy-E/2);c.lineTo(xb,cy-C/2);c.moveTo(xa,cy+E/2);c.lineTo(xb,cy+C/2);c.stroke();
+  c.fillStyle=PAL.bg;c.strokeStyle=PAL.metal;c.lineWidth=2;c.fillRect(xb+4,cy-C/2-4,22,C+8);c.strokeRect(xb+4,cy-C/2-4,22,C+8);c.strokeStyle=PAL.str;c.lineWidth=1.5;for(let i=1;i<4;i++){c.beginPath();c.moveTo(xb+4+i*5.5,cy-C/2-2);c.lineTo(xb+4+i*5.5,cy+C/2+2);c.stroke()}
+  c.strokeStyle=PAL.wind;c.lineWidth=2;c.lineCap='round';
+  for(const p of P){const x=p.x*w,wd=width(x),u=U0*E/Math.max(wd,1);p.x+=u*dt/w;if(p.x>1){p.x=0;p.s=Math.random()*2-1}const y=cy+p.s*wd/2*.9,len=Math.min(40,u*.12);c.beginPath();c.moveTo(x-len,y);c.lineTo(x,y);c.stroke()}
+  c.font='13px Inter,sans-serif';c.fillStyle=PAL.ink;c.fillText('vue de dessus',12,20)}}
+/* vane */
+{let th=0,om=0,phi=0,tgt=0,tc=0;
+ A.vane=(cv,dt,t)=>{const{c,w,h}=fit(cv);c.fillStyle=PAL.panel;c.fillRect(0,0,w,h);if(!RM.matches){tc+=dt;if(tc>4){tc=0;tgt=(Math.random()-.5)*2.4}phi+=(tgt-phi)*Math.min(1,dt*1.5);const tq=-6*Math.sin(th-phi)-2.2*om;om+=tq*dt;th+=om*dt}
+  const cx=w/2,cy=h/2,L=Math.min(w,h)*.38;c.strokeStyle=PAL.wind;c.lineWidth=1.5;c.globalAlpha=.5;const ux=Math.cos(phi),uy=Math.sin(phi);
+  for(let i=-3;i<=3;i++){const off=i*h*.14,ox=-uy*off,oy=ux*off,sh=((t*60)%60);for(let s=-w;s<w;s+=60){const a=s+sh;c.beginPath();c.moveTo(cx+ox+ux*a,cy+oy+uy*a);c.lineTo(cx+ox+ux*(a+20),cy+oy+uy*(a+20));c.stroke()}}c.globalAlpha=1;
+  const ax=Math.cos(th),ay=Math.sin(th);c.strokeStyle=PAL.metal;c.lineWidth=5;c.beginPath();c.moveTo(cx-ax*L*.25,cy-ay*L*.25);c.lineTo(cx+ax*L,cy+ay*L);c.stroke();
+  c.strokeStyle=PAL.str;c.lineWidth=7;const rx=cx-ax*L*.25,ry=cy-ay*L*.25;c.beginPath();c.moveTo(rx-ay*L*.32,ry+ax*L*.32);c.lineTo(rx+ay*L*.32,ry-ax*L*.32);c.stroke();
+  c.strokeStyle=PAL.ink;c.lineWidth=4;const fx=cx+ax*L,fy=cy+ay*L;c.beginPath();c.moveTo(fx-ax*L*.3,fy-ay*L*.3);c.lineTo(fx+ax*L*.05,fy+ay*L*.05);c.stroke();
+  c.fillStyle=PAL.ink;c.beginPath();c.arc(cx,cy,6,0,7);c.fill();
+  c.font='13px Inter,sans-serif';c.fillStyle=PAL.str;c.fillText('jante (cordes)',rx+ay*L*.34+6,ry-ax*L*.34);c.fillStyle=PAL.ink;c.fillText('empennage',fx+6,fy+16);c.fillStyle=PAL.muted;c.fillText('vue de dessus · le vent tourne',12,20)}}
+/* ribbons */
+A.ribbons=(cv,dt,t)=>{const{c,w,h}=fit(cv);c.clearRect(0,0,w,h);const x0=40,x1=w-40;c.fillStyle=PAL.wood;c.fillRect(x0-6,20,8,h-40);c.fillRect(x1-2,20,8,h-40);const tt=RM.matches?0:t;
+ [[.3,0],[.5,1.3],[.7,2.4]].forEach(([yy,p])=>{const y0=h*yy,up=[],dn=[];for(let x=x0;x<=x1;x+=4){const s=(x-x0)/(x1-x0),env=Math.sin(Math.PI*s),wd=8*Math.cos(s*Math.PI*2.5+p+tt*1.5),y=y0+env*10*Math.sin(s*Math.PI*4-tt*6+p);up.push([x,y-wd]);dn.unshift([x,y+wd])}
+  c.fillStyle=PAL.str;c.globalAlpha=.85;c.beginPath();up.concat(dn).forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.fill();c.globalAlpha=1})};
+
+const vis=new Map();const io=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'100px'});
+const anims=$$('[data-anim]').map(el=>{io.observe(el);return{el,cv:el.querySelector('canvas'),f:A[el.dataset.anim]}});
+let last=performance.now(),T=0;
+const loop=now=>{const dt=Math.min(.04,(now-last)/1000);last=now;if(!RM.matches)T+=dt;for(const a of anims)if(vis.get(a.el))a.f(a.cv,RM.matches?0:dt,T);requestAnimationFrame(loop)};
+requestAnimationFrame(loop);
+new ResizeObserver(()=>{if(RM.matches)for(const a of anims)a.f(a.cv,0,0)}).observe(document.body);
+
+/* ---------- calculators ---------- */
+const bind=(id,key,lab,d=1)=>{const el=$('#'+id);el.value=st[key];const upd=()=>{st[key]=+el.value;if(lab)$('#'+id+'-l').textContent=fr(st[key],d);render()};el.addEventListener('input',upd);if(lab)$('#'+id+'-l').textContent=fr(st[key],d)};
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const render=()=>{
+ /* C1 */
+ {const r=c1();$('#c1s').innerHTML=li([`Tourbillons par seconde : 0,2 × ${fr(st.c1v,1)} ÷ ${fr(st.c1d/1000,4)} = <b>${fr(r.fv)} Hz</b>`,r.fv<st.c1f*.8?`C’est moins que l’accord de la corde (${fr(st.c1f)} Hz) : le vent est trop faible, la corde reste muette.`:`Numéro de l’harmonique : ${fr(r.fv)} ÷ ${fr(st.c1f)} ≈ ${fr(r.fv/st.c1f,1)}, arrondi à <b>n = ${r.n}</b>`,r.fv<st.c1f*.8?'Essayer une corde plus fine ou plus de vent.':`Note entendue : ${r.n} × ${fr(st.c1f)} = <b>${fr(r.n*st.c1f)} Hz</b>, proche de ${note(r.n*st.c1f)}`]);
+  $('#c1r').innerHTML=r.fv<st.c1f*.8?'muette':`${fr(r.n*st.c1f)} Hz<small>${note(r.n*st.c1f)} · harmonique ${r.n}${r.n>20?' (très aigu : la corde aura du mal à chanter)':''}</small>`;aUpd()}
+ /* C2 */
+ {const cs=331+.6*st.c2t,L=cs/(4*st.c2n),A2=Math.PI*st.c2d/4,B2=A2/4;$('#c2s').innerHTML=li([`Vitesse du son à ${fr(st.c2t)} °C : 331 + 0,6 × ${fr(st.c2t)} ≈ <b>${fr(cs)} m/s</b>`,`Longueur de départ : ${fr(cs)} ÷ (4 × ${fr(st.c2n,1)}) ≈ <b>${fr(L*100,1)} cm</b> entre la fenêtre et le bouchon. Le tube sortira un peu plus grave : raccourcir en poussant le bouchon, souvent de quelques centimètres.`,`Tour du tube : 3,14 × ${st.c2d} ≈ ${fr(Math.PI*st.c2d)} mm. Fenêtre : A ≈ ${fr(Math.PI*st.c2d)} ÷ 4 ≈ <b>${fr(A2)} mm</b> le long du tube`,`Écart entre les bords : B ≈ ${fr(A2)} ÷ 4 ≈ <b>${fr(B2)} mm</b> dans le sens du vent (commencer un peu plus petit)`])}
+ /* C3 */
+ {const mu=7850*Math.PI*.001**2/4,T=st.c3t*9.81,f1=Math.sqrt(T/mu)/(2*st.c3l),fv=.2*3/.001;$('#c3s').innerHTML=li([`Tension : ${fr(st.c3t)} kg × 9,81 ≈ <b>${fr(T)} N</b> (corde à piano de 1 mm, environ 6,2 g par mètre)`,`Note de base : ${fr(f1,1)} Hz. ${f1<20?'C’est trop grave pour l’oreille : on ne l’entend pas.':'C’est très grave.'}`,`Par vent de 3 m/s, les tourbillons font 600 Hz : la corde chante sur l’harmonique n ≈ <b>${fr(fv/f1)}</b>`,`Deux notes possibles ne sont séparées que de ${fr(f1,1)} Hz : il y en a toujours une près des tourbillons. C’est pourquoi un fil long chante presque par tous les vents.`])}
+ /* C4 */
+ {const R=st.c4e/st.c4c;$('#c4s').innerHTML=li([`Le même air doit passer par un passage ${fr(st.c4e)} ÷ ${fr(st.c4c)} = <b>${fr(R,1)} fois</b> plus étroit.`,`En théorie, il va donc ${fr(R,1)} fois plus vite au fond du V : un vent de 2 m/s deviendrait ${fr(2*R,1)} m/s.`,`En pratique, une partie de l’air contourne les panneaux : l’accélération réelle est nettement plus faible, mais le vent devient plus régulier, et c’est ce qui fait chanter la harpe.`])}};
+bind('pv','pv',true,1);bind('c1v','c1v',true,1);bind('c1d','c1d');bind('c1f','c1f');bind('c2n','c2n');bind('c2d','c2d');bind('c2t','c2t',true);bind('c3l','c3l',true);bind('c3t','c3t',true);bind('c4e','c4e',true);bind('c4c','c4c',true);
+
+/* ---------- sound ---------- */
+let AU=null;
+const aStart=()=>{if(AU)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{const ac=new AC(),m=ac.createGain();m.gain.value=0;m.connect(ac.destination);
+  const oscs=[-1,0,1].map(o=>{const g=ac.createGain();g.gain.value=o?.03:.13;const os=ac.createOscillator();os.connect(g);g.connect(m);os.start();return{os,o}});
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.21;lg.gain.value=.25;lfo.connect(lg);lg.connect(m.gain);lfo.start();
+  const nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;
+  const src=ac.createBufferSource();src.buffer=nb;src.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;const ng=ac.createGain();src.connect(bp);bp.connect(ng);ng.connect(m);src.start();
+  m.gain.setTargetAtTime(.45,ac.currentTime,.5);ac.resume?.();AU={ac,m,oscs,lg,bp,ng};aUpd()}catch(e){}};
+function aUpd(){if(!AU)return;const r=c1(),t=AU.ac.currentTime,mute=r.fv<st.c1f*.8;AU.oscs.forEach(({os,o})=>os.frequency.setTargetAtTime(Math.min(9000,Math.max(30,(r.n+o)*st.c1f)),t,.25));AU.m.gain.setTargetAtTime(mute?.08:.45,t,.3);AU.ng.gain.setTargetAtTime(.015+st.c1v*.006,t,.3);AU.bp.frequency.setTargetAtTime(300+st.c1v*90,t,.3)}
+const aStop=()=>{if(!AU)return;const a=AU;AU=null;const t=a.ac.currentTime;a.lg.gain.setTargetAtTime(0,t,.1);a.m.gain.cancelScheduledValues(t);a.m.gain.setTargetAtTime(0,t,.12);setTimeout(()=>a.ac.close?.(),700)};
+$('#play').addEventListener('click',aStart);$('#stop').addEventListener('click',aStop);
+render();
+
+/* ---------- table of contents highlight ---------- */
+const links=$$('#toc a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=$('#toc a.on');if(on){const p=on.parentElement;p.scrollLeft=on.offsetLeft-p.clientWidth/2+on.clientWidth/2}}},{rootMargin:'-30% 0px -60% 0px'});
+secs.forEach(s=>s&&so.observe(s));
+}
+</script>
+</body>
+</html>
