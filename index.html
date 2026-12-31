@@ -85,12 +85,12 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 <body>
 <header class="wrap">
   <h1>Faire chanter le vent</h1>
-  <p class="sub">Guide et conseils · harpes et tubes éoliens</p>
-  <p class="lead" style="margin-top:12px">Ce guide accompagne la page « Faire chanter le vent ». Pour chacune des 8 formes : ce qu’il faut, la fabrication en quelques étapes, quoi faire si ça ne chante pas, un schéma de principe à refaire au tableau, une animation et un exemple de calcul.</p>
+  <p class="sub">Guide du professeur · harpes et tubes éoliens · <a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">page élève « Faire chanter le vent »</a></p>
+  <p class="lead" style="margin-top:12px">Ce guide accompagne la page élève « Faire chanter le vent ». Pour chacune des 8 formes : une phrase à dire, ce qu’il faut, la fabrication en quelques étapes, quoi faire si ça ne chante pas, un schéma de principe à refaire au tableau, une animation et un exemple de calcul.</p>
 </header>
 
 <nav class="toc" aria-label="Sommaire"><div class="wrap" id="toc">
-  <a href="#principe">Principe</a><a href="#harpe-caisse">1 · Harpe-caisse</a><a href="#tubes-eoliens">2 · Tubes éoliens</a><a href="#harpe-tube">3 · Harpe-tube</a><a href="#fil-long">4 · Fil long</a><a href="#deflecteurs">5 · Déflecteurs</a><a href="#girouette">6 · Girouette</a><a href="#rubans">7 · Rubans</a><a href="#objet-detourne">8 · Objet détourné</a><a href="#calculs">Calculs</a><a href="#questions">Questions</a>
+  <a href="#principe">Principe</a><a href="#harpe-caisse">1 · Harpe-caisse</a><a href="#tubes-eoliens">2 · Tubes éoliens</a><a href="#harpe-tube">3 · Harpe-tube</a><a href="#fil-long">4 · Fil long</a><a href="#deflecteurs">5 · Déflecteurs</a><a href="#girouette">6 · Girouette</a><a href="#rubans">7 · Rubans</a><a href="#objet-detourne">8 · Objet détourné</a><a href="#calculs">Calculs</a><a href="#questions">Questions</a><a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">Page élève →</a>
 </div></nav>
 
 <main class="wrap">
@@ -98,7 +98,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 <section id="principe">
   <div class="sec">
     <div>
-      <h2> Principe commun</h2>
+      <h2>Le principe commun, à dire en premier</h2>
       <div class="say"><b>Conseils</b>« Quand le vent passe sur un obstacle fin, il ne glisse pas tranquillement. Il se casse en petits tourbillons, un en haut, un en bas, un en haut… Ces tourbillons secouent l’obstacle, comme des petites tapes régulières. Si l’obstacle est une corde, elle vibre. Si c’est le bord d’un tube, l’air du tube vibre. Une vibration régulière, c’est un son. »</div>
       <p>Deux familles découlent de ce seul principe :</p>
       <ul><li><b>Avec cordes</b> (harpes) : la corde vibre, une caisse ou un tube rend le son plus fort.</li><li><b>Sans cordes</b> (tubes) : le vent rase l’ouverture d’un tube, comme quand on souffle sur une bouteille.</li></ul>
@@ -379,7 +379,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   <details><summary>Comment savoir quelle note on obtient ?</summary><p>Avec phyphox : « Autocorrélation audio » affiche la fréquence et la note.</p></details>
 </section>
 </main>
-<footer class="wrap">Faire chanter le vent · guide du professeur · les calculs sont des ordres de grandeur, à vérifier par l’essai et la mesure.</footer>
+<footer class="wrap"><a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">Page élève « Faire chanter le vent »</a> · guide du professeur · les calculs sont des ordres de grandeur, à vérifier par l’essai et la mesure.</footer>
 
 <script>
 {
@@ -552,7 +552,7 @@ $('#play').addEventListener('click',aStart);$('#stop').addEventListener('click',
 render();
 
 /* ---------- table of contents highlight ---------- */
-const links=$$('#toc a'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
+const links=$$('#toc a[href^="#"]'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
 const so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=$('#toc a.on');if(on){const p=on.parentElement;p.scrollLeft=on.offsetLeft-p.clientWidth/2+on.clientWidth/2}}},{rootMargin:'-30% 0px -60% 0px'});
 secs.forEach(s=>s&&so.observe(s));
 }
