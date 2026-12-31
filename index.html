@@ -77,7 +77,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 details{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:10px;background:var(--bg)}
 details summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details p{padding-bottom:12px}
-.top{font-size:13.5px;margin-top:18px;display:inline-block}
+.back{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px;padding-top:18px;border-top:1px dashed var(--line)}
+.backbtn{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:8px;background:var(--string);color:#fff;font-weight:600;text-decoration:none}
+.backbtn:hover{filter:brightness(1.08)}
+.top{font-size:14px}
 footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 @media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr)}.vis{position:static}}
 </style>
@@ -85,12 +88,12 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 <body>
 <header class="wrap">
   <h1>Faire chanter le vent</h1>
-  <p class="sub">Guide et conseils · harpes et tubes éoliens · <a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">page élève « Faire chanter le vent »</a></p>
-  <p class="lead" style="margin-top:12px">Ce guide accompagne la page élève « Faire chanter le vent ». Pour chacune des 8 formes : une phrase à dire, ce qu’il faut, la fabrication en quelques étapes, quoi faire si ça ne chante pas, un schéma de principe à refaire au tableau, une animation et un exemple de calcul.</p>
+  <p class="sub">Guide et conseils · harpes et tubes éoliens · <a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">page intentions « Faire chanter le vent »</a></p>
+  <p class="lead" style="margin-top:12px">Ce guide accompagne la page intentions « Faire chanter le vent ». Pour chacune des 8 formes : une phrase à dire, ce qu’il faut, la fabrication en quelques étapes, quoi faire si ça ne chante pas, un schéma de principe à refaire au tableau, une animation et un exemple de calcul.</p>
 </header>
 
 <nav class="toc" aria-label="Sommaire"><div class="wrap" id="toc">
-  <a href="#principe">Principe</a><a href="#harpe-caisse">1 · Harpe-caisse</a><a href="#tubes-eoliens">2 · Tubes éoliens</a><a href="#harpe-tube">3 · Harpe-tube</a><a href="#fil-long">4 · Fil long</a><a href="#deflecteurs">5 · Déflecteurs</a><a href="#girouette">6 · Girouette</a><a href="#rubans">7 · Rubans</a><a href="#objet-detourne">8 · Objet détourné</a><a href="#calculs">Calculs</a><a href="#questions">Questions</a><a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">Page élève →</a>
+  <a href="#principe">Principe</a><a href="#harpe-caisse">1 · Harpe-caisse</a><a href="#tubes-eoliens">2 · Tubes éoliens</a><a href="#harpe-tube">3 · Harpe-tube</a><a href="#fil-long">4 · Fil long</a><a href="#deflecteurs">5 · Déflecteurs</a><a href="#girouette">6 · Girouette</a><a href="#rubans">7 · Rubans</a><a href="#objet-detourne">8 · Objet détourné</a><a href="#calculs">Calculs</a><a href="#questions">Questions</a><a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">Page intentions →</a>
 </div></nav>
 
 <main class="wrap">
@@ -112,6 +115,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <div class="calc"><label for="pv">Vent : <span id="pv-l">3</span> m/s</label><input id="pv" type="range" min="1" max="10" step="0.5" value="3"><p class="sub" style="margin:4px 0 0">Plus le vent souffle, plus les tourbillons se détachent vite : la note monte.</p></div>
     </div>
   </div>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/">← Retour à la page intentions</a></div>
 </section>
 
 <section id="harpe-caisse">
@@ -143,7 +147,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <p class="cap">La corde ne vibre pas d’un seul tenant : elle se découpe en fuseaux. Le nombre de fuseaux, c’est le numéro de l’harmonique.</p>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="tubes-eoliens">
@@ -209,7 +213,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
 </svg></div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="harpe-tube">
@@ -229,7 +233,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <div class="calc"><h3>Exemple de calcul</h3><p>Même calcul que la harpe-caisse : une corde nylon de 0,5 mm par vent de 3 m/s reçoit 1 200 tourbillons par seconde. Accordée en La1 (110 Hz), elle chante sur l’harmonique 11, soit 1 210 Hz. Le <a href="#c1">calculateur de la partie 1</a> permet d’essayer d’autres cordes.</p></div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="fil-long">
@@ -259,7 +263,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       </div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="deflecteurs">
@@ -287,7 +291,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       </div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="girouette">
@@ -308,7 +312,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <p class="cap">Vue de dessus. Le vent change de direction, l’empennage pousse le bras et la jante revient face au vent. Pourquoi l’empennage loin du pivot ? Plus il est loin, plus il a de force pour faire tourner l’ensemble, comme une clé longue.</p>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="rubans">
@@ -330,7 +334,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <div class="ill" data-ill="rubans"></div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="objet-detourne">
@@ -352,7 +356,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
       <div class="calc"><h3>Le test du tapotement, en mesure</h3><p>Tapoter l’objet près du micro du téléphone, avec phyphox en « Spectre audio ». Un bon résonateur montre des pics nets qui durent ; un mauvais ne montre qu’un bruit bref et plat. Comparer deux objets en classe prend deux minutes.</p></div>
     </div>
   </div>
-  <a class="top" href="#toc">Retour au sommaire</a>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/#formes">← Retour aux formes possibles</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="calculs">
@@ -365,6 +369,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
     <div class="box"><h3>Quelle taille de fenêtre ?</h3><div class="formula">A ≈ tour du tube ÷ 4 · B ≈ A ÷ 4</div><p>Tour du tube = 3,14 × diamètre. Exemple : Ø 40 mm, tour ≈ 126 mm. A ≈ 31 mm, B ≈ 8 mm.</p><a href="#c2">Calculateur, partie 2</a></div>
   </div>
   <p class="sub" style="margin-top:14px">Les notes suivent la notation française : La3 = 440 Hz. Beaucoup d’applications, dont les accordeurs, appellent ce même La « A4 ». Le numéro change, pas la fréquence : fiez-vous aux hertz.</p>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/">← Retour à la page intentions</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 
 <section id="questions">
@@ -377,6 +382,7 @@ footer{padding:26px 0 40px;border-top:1px solid var(--line);font-size:14px;color
   <details><summary>Pourquoi notre tube avec un ballon ne marche pas avec le vent ?</summary><p>Le ballon demande qu’on souffle fort, comme dans une trompette. Le vent pousse beaucoup trop doucement. Les tubes éoliens utilisent un bord vif, qui réagit au moindre souffle.</p></details>
   <details><summary>Où placer notre objet dans la cour ?</summary><p>Là où le vent est canalisé et régulier : un passage, un angle de bâtiment, un point haut. Jamais juste derrière un mur. Un ruban témoin montre où l’air passe bien.</p></details>
   <details><summary>Comment savoir quelle note on obtient ?</summary><p>Avec phyphox : « Autocorrélation audio » affiche la fréquence et la note.</p></details>
+  <div class="back"><a class="backbtn" href="https://premiereesaat-dotcom.github.io/chante_au_vent/">← Retour à la page intentions</a><a class="top" href="#toc">Sommaire du guide</a></div>
 </section>
 </main>
 <footer class="wrap"><a href="https://premiereesaat-dotcom.github.io/chante_au_vent/">Page intentions « Faire chanter le vent »</a> · guide et conseils · les calculs sont des ordres de grandeur, à vérifier par l’essai et la mesure.</footer>
@@ -550,6 +556,9 @@ function aUpd(){if(!AU)return;const r=c1(),t=AU.ac.currentTime,mute=r.fv<st.c1f*
 const aStop=()=>{if(!AU)return;const a=AU;AU=null;const t=a.ac.currentTime;a.lg.gain.setTargetAtTime(0,t,.1);a.m.gain.cancelScheduledValues(t);a.m.gain.setTargetAtTime(0,t,.12);setTimeout(()=>a.ac.close?.(),700)};
 $('#play').addEventListener('click',aStart);$('#stop').addEventListener('click',aStop);
 render();
+
+/* ---------- back links: return exactly where the reader was ---------- */
+if(document.referrer.indexOf('chante_au_vent')>-1&&history.length>1)$$('.backbtn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.back()}));
 
 /* ---------- table of contents highlight ---------- */
 const links=$$('#toc a[href^="#"]'),secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)));
